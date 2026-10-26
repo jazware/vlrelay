@@ -84,6 +84,12 @@ impl Fan {
             .route("/{name}/xrpc/com.atproto.sync.subscribeRepos", get(subscribe))
             .route("/{name}/xrpc/com.atproto.server.describeServer", get(describe))
             .with_state(fan.clone());
+        // as a PDS does: with Nagle, a frame written behind one not yet
+        // acked waited out the relay's delayed ack, up to 40 ms of latency
+        // that isn't the relay's
+        let l = axum::serve::ListenerExt::tap_io(l, |tcp| {
+            let _ = tcp.set_nodelay(true);
+        });
         tokio::spawn(async move { axum::serve(l, app).await.unwrap() });
         fan
     }
@@ -108,6 +114,11 @@ impl Fan {
 
     pub fn connects(&self, name: &str) -> u64 {
         self.hosts.lock().get(name).map_or(0, |h| h.connects.load(Ordering::Relaxed))
+    }
+
+    /// Highest seq `name` has emitted.
+    pub fn head(&self, name: &str) -> u64 {
+        self.hosts.lock().get(name).map_or(0, |h| h.head.load(Ordering::Relaxed))
     }
 
     fn spec(&self, name: &str) -> Option<HostSpec> {
@@ -252,7 +263,9 @@ async fn serve(sock: WebSocket, name: String, spec: HostSpec, host: Arc<FanHost>
     // thousands of slow hosts on 5 ms ticks would swamp the fan's own runtime
     let tick = Duration::from_secs_f64((1.0 / spec.rate).clamp(0.005, 0.1));
     let mut t = tokio::time::interval(tick);
-    t.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    // `owed` grows per tick, so a late tick has to be made up: with `Delay`
+    // a loaded box lost them and a host offered 80-90% of `rate`
+    t.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Burst);
     let mut owed = 0.0;
     loop {
         t.tick().await;

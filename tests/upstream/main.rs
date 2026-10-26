@@ -362,7 +362,12 @@ async fn fair_queue_bounds_latency() {
     let mut lat: HashMap<Host, Vec<f64>> = HashMap::new();
     let mut count: HashMap<Host, u64> = HashMap::new();
     let mut taken = 0u64;
+    let heads = || (0..20).map(|i| format!("small{i}")).chain(["big".into()]).map(|n| fan.head(&n)).collect::<Vec<_>>();
+    let mut heads0 = None;
     while t0.elapsed() < warmup + run {
+        if heads0.is_none() && t0.elapsed() >= warmup {
+            heads0 = Some(heads());
+        }
         let due = (t0.elapsed().as_secs_f64() * consume_rate) as u64;
         while taken < due {
             let Ok(Some(f)) = tokio::time::timeout(Duration::from_millis(5), rx.recv()).await else { break };
@@ -377,6 +382,10 @@ async fn fair_queue_bounds_latency() {
         tokio::time::sleep(Duration::from_millis(2)).await;
     }
     let secs = run.as_secs_f64();
+    // what the fan offered in the window, to tell a starved flow from a
+    // fan that fell behind its rate
+    let offered: Vec<f64> = heads().iter().zip(heads0.unwrap()).map(|(b, a)| (b - a) as f64 / secs).collect();
+    let min_offered = offered[..20].iter().cloned().fold(f64::INFINITY, f64::min);
     let mut small_lat: Vec<f64> = small.iter().flat_map(|h| lat.get(h).cloned().unwrap_or_default()).collect();
     small_lat.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let p = |q: f64| small_lat[((small_lat.len() as f64 * q) as usize).min(small_lat.len() - 1)];
@@ -384,10 +393,12 @@ async fn fair_queue_bounds_latency() {
     let small_rates: Vec<f64> = small.iter().map(|h| count.get(h).copied().unwrap_or(0) as f64 / secs).collect();
     let min_small = small_rates.iter().cloned().fold(f64::INFINITY, f64::min);
     eprintln!(
-        "fairness: small p50 {:.1} ms p99 {:.1} ms max {:.1} ms, min small rate {min_small:.0}/s, big {big_rate:.0}/s",
+        "fairness: small p50 {:.1} ms p99 {:.1} ms max {:.1} ms, min small rate {min_small:.0}/s \
+         (offered {min_offered:.0}/s), big {big_rate:.0}/s (offered {:.0}/s)",
         p(0.5),
         p(0.99),
-        p(1.0)
+        p(1.0),
+        offered[20]
     );
     assert!(min_small >= small_rate * 0.9, "a small host got {min_small:.0}/s");
     assert!(p(0.99) < 100.0, "small-host p99 {:.1} ms", p(0.99));
