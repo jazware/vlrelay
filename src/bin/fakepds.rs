@@ -654,8 +654,10 @@ async fn selftest(o: SelftestOpts) -> anyhow::Result<()> {
             p.finish(i as i64 + 1, &now, &mut f);
             let r = c.check(&layout, h as u32, &f);
             let got = r.as_ref().err().map(|e| e.0);
-            // a gap before the checker first saw the account isn't visible to it
-            let first_sight = r.as_ref().is_ok_and(|k| seen.insert(k.did.clone()));
+            // a gap before the checker first saw the account's chain isn't
+            // visible to it; #identity and #account don't start a chain
+            let first_sight =
+                r.as_ref().is_ok_and(|k| matches!(k.kind, "commit" | "sync") && seen.insert(k.did.clone()));
             if got != expected(p.label) && !(p.label == Label::AfterGap && first_sight) {
                 bad += 1;
                 if bad <= 10 {
