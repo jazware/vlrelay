@@ -1847,10 +1847,15 @@ async fn wiping_two_disks_salvages_the_survivors_log() {
             assert!(t.elapsed() < Duration::from_secs(10), "nothing committed past F {f}: {}", status_line(&c));
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
-        for id in c.ids.clone() {
-            if id != keep {
-                c.wipe(&id);
-            }
+        // The leader goes last. Wiped first, it leaves the surviving
+        // follower and the other node a quorum, and the survivor can win an
+        // election on the other's promise before the other is wiped: a
+        // survivor that leads flushes all it holds before it steps down,
+        // leaving nothing past F to salvage.
+        let mut wiped: Vec<String> = c.ids.iter().filter(|id| **id != keep).cloned().collect();
+        wiped.sort_by_key(|id| *id == l);
+        for id in wiped {
+            c.wipe(&id);
         }
         if round > 0 {
             // down for longer than the survivor's election timeout
