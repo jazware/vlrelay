@@ -1217,7 +1217,12 @@ mod tests {
         log.append(1, Bytes::from(vec![7u8; 500]));
         let t = cl.stage(log.take_journal());
         cl.wait(t).await.unwrap();
-        assert!(cl.disk_bytes() < 100 << 10);
+        // the trim runs after the batch is acked, off the ack path
+        let start = Instant::now();
+        while cl.disk_bytes() >= 100 << 10 {
+            assert!(start.elapsed() < Duration::from_secs(30), "nothing was trimmed below the floor");
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
         assert!(cl.stats.deleted.load(Ordering::Relaxed) > 0);
         assert!(cl.read(2, 300, 1 << 20).is_none(), "the deleted head still reads");
         cl.halt();
