@@ -888,7 +888,7 @@ pub(crate) mod tests {
         }
     }
 
-    /// A relay with an empty state store meets 50k established accounts
+    /// A relay with an empty state store meets 12,500 established accounts
     /// through one trusted host: the host stage's lookup, signature and MST
     /// checks, then the DID owner's step with the gate. Every event lands;
     /// the PLC budget paces them and nothing is deferred.
@@ -897,8 +897,12 @@ pub(crate) mod tests {
         use crate::identity::{IdentityCache, Options};
         use crate::verify::synth::{Curve, Repo, Signer};
         use std::sync::atomic::Ordering::Relaxed;
-        const DIDS: usize = 50_000;
-        const PLC_PER_SEC: f64 = 10_000.0;
+        // The budget only binds while lookups outrun it, and the debug-build
+        // signature and MST checks manage ~16k/s on a loaded box, ~10k/s
+        // beside the rest of the suite. 2,500/s keeps demand several times
+        // the budget, so the budget always runs out.
+        const DIDS: usize = 12_500;
+        const PLC_PER_SEC: f64 = 2_500.0;
         let host = "pds.cold.example";
         let fetch = Arc::new(AnyDid {
             key: Signer::new(Curve::K256, 7).multibase(),

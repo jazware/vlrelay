@@ -3529,7 +3529,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 [[package]]
 name = "slate-metrics"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "parking_lot",
  "prometheus",
@@ -4416,7 +4416,7 @@ dependencies = [
 [[package]]
 name = "vlsync-firehose"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "anyhow",
  "axum",
@@ -4440,7 +4440,7 @@ dependencies = [
 [[package]]
 name = "vlsync-heapprof"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "axum",
  "backtrace",
@@ -4456,7 +4456,7 @@ dependencies = [
 [[package]]
 name = "vlsync-lease"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4474,7 +4474,7 @@ dependencies = [
 [[package]]
 name = "vlsync-slatedb"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "slatedb",
  "slatedb-common",
@@ -4483,7 +4483,7 @@ dependencies = [
 [[package]]
 name = "vlsync-store"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc#3d99a3b6116ed3ccda6efc5972c1c9941cbfe9dc"
+source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
 dependencies = [
  "anyhow",
  "async-trait",
