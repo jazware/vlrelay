@@ -1482,12 +1482,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 
 [[package]]
-name = "hex"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
-
-[[package]]
 name = "hickory-proto"
 version = "0.25.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3529,7 +3523,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 [[package]]
 name = "slate-metrics"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "parking_lot",
  "prometheus",
@@ -4332,7 +4326,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "vlatproto"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlatproto?rev=71d3b351a04b07063cb82b5b67064efb5dceb6c6#71d3b351a04b07063cb82b5b67064efb5dceb6c6"
+source = "git+https://github.com/jazware/vlatproto?rev=b41d16a865a8dc28158c9bb7ce4e75d9ca809737#b41d16a865a8dc28158c9bb7ce4e75d9ca809737"
 dependencies = [
  "anyhow",
  "axum",
@@ -4340,7 +4334,6 @@ dependencies = [
  "bs58",
  "chrono",
  "futures",
- "hex",
  "p256 0.14.0",
  "parking_lot",
  "prometheus",
@@ -4416,7 +4409,7 @@ dependencies = [
 [[package]]
 name = "vlsync-firehose"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "anyhow",
  "axum",
@@ -4440,7 +4433,7 @@ dependencies = [
 [[package]]
 name = "vlsync-heapprof"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "axum",
  "backtrace",
@@ -4456,7 +4449,7 @@ dependencies = [
 [[package]]
 name = "vlsync-lease"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4474,7 +4467,7 @@ dependencies = [
 [[package]]
 name = "vlsync-slatedb"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "slatedb",
  "slatedb-common",
@@ -4483,7 +4476,7 @@ dependencies = [
 [[package]]
 name = "vlsync-store"
 version = "0.1.0"
-source = "git+https://github.com/jazware/vlsync?rev=85d95355eca816812ddf390ac4a88e470726023c#85d95355eca816812ddf390ac4a88e470726023c"
+source = "git+https://github.com/jazware/vlsync?rev=c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3#c1ee38b4dc573bbb0c49b50d98d9726fd89b1fd3"
 dependencies = [
  "anyhow",
  "async-trait",
