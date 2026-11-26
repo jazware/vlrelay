@@ -429,6 +429,8 @@ pub struct SeedWriter {
 }
 
 impl SeedWriter {
+    // SlateDB deprecated its disk cache for slatedb-mirror; the fork keeps it (PATCHES.md 13)
+    #[allow(deprecated)]
     pub async fn open(store: &Store) -> anyhow::Result<SeedWriter> {
         // a few seconds of the tail fit one memtable; the backfill seals
         // 64 MiB L0s as it goes
@@ -633,6 +635,8 @@ impl SeedReader {
         }
     }
 
+    // SlateDB deprecated its disk cache for slatedb-mirror; the fork keeps it (PATCHES.md 13)
+    #[allow(deprecated)]
     async fn reader(&self) -> Option<Arc<slatedb::DbReader>> {
         if let Some(r) = self.reader.read().await.clone() {
             return Some(r);

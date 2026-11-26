@@ -124,6 +124,8 @@ pub fn configure_disk(dir: Option<std::path::PathBuf>, total_mb: u64) {
 
 /// SlateDB's object-store cache options for `db`: disabled without
 /// [`configure_disk`].
+// SlateDB deprecated its disk cache for slatedb-mirror; the fork keeps it (PATCHES.md 13)
+#[allow(deprecated)]
 pub fn disk_options(db: DiskDb) -> slatedb::config::ObjectStoreCacheOptions {
     let mut o = slatedb::config::ObjectStoreCacheOptions::default();
     if let Some(Some(d)) = DISK.get()

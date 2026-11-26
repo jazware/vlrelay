@@ -369,6 +369,8 @@ impl State {
 
     /// With L0s cut at `l0_bytes` (tests: small, so memtables freeze and
     /// upload on their own between seals).
+    // SlateDB deprecated its disk cache for slatedb-mirror; the fork keeps it (PATCHES.md 13)
+    #[allow(deprecated)]
     pub async fn open_with(store: &Store, rel: &str, l0_bytes: usize) -> anyhow::Result<State> {
         let path = db_path(store, rel);
         let (cache, id) = super::cache::for_db(path.as_ref());
