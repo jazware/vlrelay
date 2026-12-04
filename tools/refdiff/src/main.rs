@@ -331,7 +331,7 @@ fn ms(us: u64) -> String {
 #[tokio::main]
 async fn main() -> Result<()> {
     let args = Args::parse();
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let clock = std::sync::Arc::new(Clock::new());
     let t0 = clock.now_us();
 

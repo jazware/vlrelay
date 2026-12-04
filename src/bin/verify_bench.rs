@@ -111,8 +111,8 @@ fn read_keys(p: &PathBuf) -> BTreeMap<String, String> {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    // the tree enables both rustls providers, so name one
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // pin the aws-lc-rs provider (X25519MLKEM768 first) for every rustls user in the process
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     match Cli::parse().cmd {
         Cmd::Capture { url, n, out } => capture(&url, n, &out).await,
         Cmd::Verify { frames, keys, plc, rate } => verify_all(&frames, &keys, &plc, rate).await,

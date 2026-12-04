@@ -548,9 +548,9 @@ fn main() {
     let args = Args::from_arg_matches(&matches).unwrap_or_else(|e| e.exit());
     init_logging(args.log_format);
     vlsync_heapprof::log_status();
-    // reqwest, tungstenite and object_store each pull rustls; with more than
-    // one provider compiled in, nothing picks one unless we do
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // reqwest, tungstenite and object_store each pull rustls: install the one
+    // provider (aws-lc-rs, X25519MLKEM768 first) they all share
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let settings = vlrelay::admin::settings::from_clap(&cmd, &matches);
     let rt = tokio::runtime::Builder::new_multi_thread().enable_all().thread_name("main").build().expect("runtime");
     let code = match rt.block_on(run(args, settings)) {

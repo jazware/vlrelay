@@ -779,7 +779,7 @@ fn ms(us: u64) -> f64 {
 }
 
 fn rustls_provider() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 }
 
 /// webpki roots set here rather than through a tungstenite feature: a
