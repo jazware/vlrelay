@@ -11,7 +11,7 @@
 # docs/operations/configuration.md). /metrics and /admin share the --listen port.
 
 # --- dashboard ----------------------------------------------------------------
-FROM node:26-bookworm-slim AS ui
+FROM node:26.15.1-bookworm-slim AS ui
 WORKDIR /src/ui
 COPY ui/package.json ui/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
